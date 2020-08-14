@@ -21,4 +21,5 @@ Model model = Model.builder()
 
 # Flows
 A flow is a sequence of interactions between the user and the system. With each interaction, the system advances towards the use case goal. Or it deals with errors along the way. 
+
 A use case has exactly one Basic Flow. Either you define it, or requirements as code generates one implicitly.
