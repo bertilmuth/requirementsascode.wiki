@@ -4,7 +4,7 @@ A use case is a goal of a user, like "buy product" for the customer of an e-comm
 The user can be a human user, or another system or service. The user's role, e.g. customer, is called an _actor_.
 The system/service that owns the model is also an actor.
 
-Here's an example model created with requirements as code:
+Here's part of an example model created with requirements as code:
 
 ``` java
 Model model = Model.builder()
@@ -23,4 +23,5 @@ Model model = Model.builder()
 .build();
 ```
 
-As you can see, the model's only use case is `useCreditCard`.
+# Flows
+Every use case has exactly one Basic Flow. Either you define it, or requirements as code generates one implicitly.
