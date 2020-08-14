@@ -8,13 +8,13 @@ or deals with errors along the way. Here's an example model created with require
 
 ``` java
 Model model = Model.builder()
-  .useCase(useCreditCard)
-    .basicFlow()
-        .step(assigningLimit).user(requestsToAssignLimit).systemPublish(assignedLimit)
+  .useCase(useCreditCard) // 1
+    .basicFlow() //2
+        .step(assigningLimit).user(requestsToAssignLimit).systemPublish(assignedLimit) //3
         .step(withdrawingCard).user(requestsWithdrawingCard).systemPublish(withdrawnCard).reactWhile(accountIsOpen)
         .step(repaying).user(requestsRepay).systemPublish(repay).reactWhile(accountIsOpen)
 
-    .flow("Withdraw again").after(repaying)
+    .flow("Withdraw again").after(repaying) //2a
         .step(withdrawingCardAgain).user(requestsWithdrawingCard).systemPublish(withdrawnCard)
         .step(repeating).continuesAt(withdrawingCard)
 
