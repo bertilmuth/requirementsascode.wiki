@@ -18,13 +18,9 @@ Model model = Model.builder()
         .step(withdrawingCardAgain).user(requestsWithdrawingCard).systemPublish(withdrawnCard)
         .step(repeating).continuesAt(withdrawingCard)
 
-    .flow("Cycle is over").anytime()
-        .step(closingCycle).on(requestToCloseCycle).systemPublish(closedCycle)
-
-    .flow("Limit can only be assigned once").condition(limitAlreadyAssigned)
-        .step(assigningLimitTwice).user(requestsToAssignLimit).system(throwsAssignLimitException)
-
     .flow("Too many withdrawals").condition(tooManyWithdrawalsInCycle) 
         .step(withdrawingCardTooOften).user(requestsWithdrawingCard).system(throwsTooManyWithdrawalsException)
 .build();
 ```
+
+As you can see, the model's only use case is `useCreditCard`.
