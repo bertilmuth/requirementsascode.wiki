@@ -1,6 +1,5 @@
-A _model_ can contain _use cases_ with _flows_.
-A use case is a goal of a user, like "buy product" for the customer of an e-commerce website.  
-A flow defines the steps needed to reach the goal, or handle an error.
+A _model_ can contain _use cases_ with _flows_. A use case is a goal of a user, like "buy product" for the customer of an e-commerce website.  
+A flow defines the steps needed to reach the goal, or handle an error along the way.
 
 Here's part of an example model created with requirements as code:
 
