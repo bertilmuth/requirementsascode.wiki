@@ -1,8 +1,6 @@
 A _model_ can contain _use cases_ with _flows_.
 A use case is a goal of a user, like "buy product" for the customer of an e-commerce website.  
-
-The user can be a human user, or another system or service. The user's role, e.g. customer, is called an _actor_.
-The system/service that owns the model is also an actor.
+A flow defines the steps needed to reach the goal, or handle an error.
 
 Here's part of an example model created with requirements as code:
 
