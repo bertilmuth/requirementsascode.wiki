@@ -22,8 +22,8 @@ As you can see, the use case `useCreditCard `has three flows, one _basic flow_ a
 # Flows
 A flow is a sequence of steps. The `modelRunner` can only run a step if it has run the step before it in the flow, or if it's the first step of a flow.
 
-A use case has exactly one basic flow. Either you define it, or requirements as code generates an empty one implicitly.
-You should define the 'happy day scenario' in the basic flow: the case where nothing goes wrong, and the user reaches her goal.
+A use case has exactly one basic flow. Either you specify it, or requirements as code generates an empty one implicitly.
+You should state the 'happy day scenario' in the basic flow: the case where nothing goes wrong, and the user reaches her goal.
 
 An alternative flow should either define a _flow position_, e.g. `after(repaying)`, or a _condition_, e.g `condition(tooManyWithdrawalsInCycle)`, or both. Such a flow starts when:
 * the runner is at the position defined by the flow position (if present), and
