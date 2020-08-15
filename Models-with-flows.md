@@ -31,3 +31,30 @@ The first line of an alternative flow should either contain a _flow position_, e
 * the message to react to is an instance of the class defined in the first step of the alternative flow, or the first step defines no message.
 
 IMPORTANT NOTE: if there's neither a flow position, nor a condition in the first line, it **does not** mean that the flow can start at any time. It means that the flow can only start right at the beginning, after your code called `modelRunner.run()`, when no step has been run. That's the case with the basic flow in the example. If you want to express that a flow can start at any time, use the flow position `anytime()` instead.
+
+Let's look at these two example flows:
+``` java
+    .basicFlow()
+        .step(assigningLimit).user(requestToAssignLimit).systemPublish(assignedLimit)
+        .step(withdrawingCard).user(requestWithdrawingCard).systemPublish(withdrawnCard).reactWhile(accountIsOpen)
+        .step(repaying).user(requestRepay).systemPublish(repay).reactWhile(accountIsOpen)
+
+    .flow("Withdraw again").after(repaying)
+        .step(withdrawingCardAgain).user(requestWithdrawingCard).systemPublish(withdrawnCard)
+        .step(repeating).continuesAt(withdrawingCard)
+```
+
+What happens when your code makes the following calls?
+``` java
+...
+ModelRunner modelRunner = new ModelRunner().run(model);
+modelRunner.reactTo(new RequestToAssignLimit());
+modelRunner.reactTo(new RequestWithdrawingCard());
+modelRunner.reactTo(new RequestRepay());
+```
+
+Right, the `modelRunner` runs through the basic flow.
+But what happens when you send another request to repay after that?
+``` java
+modelRunner.reactTo(new RequestRepay());
+```
