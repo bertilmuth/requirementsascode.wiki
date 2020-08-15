@@ -7,8 +7,8 @@ Model model = Model.builder()
   .useCase(useCreditCard)
     .basicFlow()
         .step(assigningLimit).user(RequestToAssignLimit.class).systemPublish(assignedLimit)
-        .step(withdrawing).user(RequestToWithdrawMoney.class).systemPublish(moneyWithdrawn).reactWhile(accountIsOpen)
-        .step(repaying).user(RequestRepay.class).systemPublish(moneyRepayed).reactWhile(accountIsOpen)
+        .step(withdrawing).user(RequestToWithdrawMoney.class).systemPublish(moneyWithdrawn)
+        .step(repaying).user(RequestRepay.class).systemPublish(moneyRepayed)
 
     .flow("Withdraw again").after(repaying)
         .step(withdrawingAgain).user(RequestToWithdrawMoney.class).systemPublish(moneyWithdrawn)
@@ -44,14 +44,14 @@ IMPORTANT NOTE: if there's neither a flow position, nor a condition in the first
 
 Let's look at these two example flows:
 ``` java
-    .basicFlow()
-        .step(assigningLimit).user(RequestToAssignLimit.class).systemPublish(assignedLimit)
-        .step(withdrawing).user(RequestToWithdrawMoney.class).systemPublish(moneyWithdrawn).reactWhile(accountIsOpen)
-        .step(repaying).user(RequestRepay.class).systemPublish(moneyRepayed).reactWhile(accountIsOpen)
+.basicFlow()
+  .step(assigningLimit).user(RequestToAssignLimit.class).systemPublish(assignedLimit)
+  .step(withdrawing).user(RequestToWithdrawMoney.class).systemPublish(moneyWithdrawn)
+  .step(repaying).user(RequestRepay.class).systemPublish(moneyRepayed)
 
-    .flow("Withdraw again").after(repaying)
-        .step(withdrawingAgain).user(RequestToWithdrawMoney.class).systemPublish(moneyWithdrawn)
-        .step(repeating).continuesAt(withdrawing)
+.flow("Withdraw again").after(repaying)
+  .step(withdrawingAgain).user(RequestToWithdrawMoney.class).systemPublish(moneyWithdrawn)
+  .step(repeating).continuesAt(withdrawing)
 ```
 
 What happens when your code makes the following calls?
@@ -68,7 +68,7 @@ But what happens when you send another request to withdraw money after that?
 ``` java
 modelRunner.reactTo(new RequestToWithdrawMoney());
 ```
-The model runner enters the alternative flow, since both the flow position matches, and the first step specifies RequestToWithdrawMoney as a class:
+The model runner enters the alternative flow, since both the flow position matches, and the first step specifies `RequestToWithdrawMoney `as a class:
 ``` java
 .flow("Withdraw again").after(repaying)
   .step(withdrawingAgain).user(RequestToWithdrawMoney.class).systemPublish(moneyWithdrawn)
