@@ -30,4 +30,4 @@ The first line of an alternative flow should either contain a _flow position_, e
 * the condition is fulfilled (if present), and
 * the message to react to is an instance of the class defined in the first step of the alternative flow, or the first step defines no message.
 
-IMPORTANT NOTE: if both the flow position and the condition are missing in the header, it **does not** mean that the flow can start at any time. It means that the flow can only start right at the beginning, after your code called `modelRunner.run()`, when no step has been run. That's the case with the basic flow in the example. If you want to express that a flow can start at any time, use the flow position `anytime()` instead.
+IMPORTANT NOTE: if both the flow position and the condition are missing in the first line, it **does not** mean that the flow can start at any time. It means that the flow can only start right at the beginning, after your code called `modelRunner.run()`, when no step has been run. That's the case with the basic flow in the example. If you want to express that a flow can start at any time, use the flow position `anytime()` instead.
