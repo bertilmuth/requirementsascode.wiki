@@ -18,7 +18,7 @@ Model model = Model.builder()
         .step(withdrawingCardTooOften).user(requestsWithdrawingCard).system(throwsTooManyWithdrawalsException)
 .build();
 ```
-As you can see, the use case `useCreditCard `contains three flows, one _basic flow_ and two alternative flows.
+As you can see, the use case `useCreditCard `has three flows, one _basic flow_ and two alternative flows.
 # Flows
 A flow is a sequence of interactions between the user and the system. With each interaction, the system advances towards the use case goal. Or it deals with errors along the way. 
 
