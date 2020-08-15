@@ -58,9 +58,9 @@ What happens when your code makes the following calls?
 ``` java
 ...
 ModelRunner modelRunner = new ModelRunner().run(model);
-modelRunner.reactTo(new RequestToAssignLimit());
-modelRunner.reactTo(new RequestWithdrawingCard());
-modelRunner.reactTo(new RequestRepay());
+modelRunner.reactTo(new RequestToAssignLimit(...));
+modelRunner.reactTo(new RequestWithdrawingCard(...));
+modelRunner.reactTo(new RequestRepay(...));
 ```
 
 Right, the `modelRunner` runs through the basic flow.
