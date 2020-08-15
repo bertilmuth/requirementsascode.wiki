@@ -64,7 +64,12 @@ modelRunner.reactTo(new RequestRepay(...));
 ```
 
 Right, the `modelRunner` runs through the basic flow.
-But what happens when you send another request to repay after that?
+But what happens when you send another request to withdraw money after that?
 ``` java
-modelRunner.reactTo(new RequestRepay());
+modelRunner.reactTo(new RequestToWithdrawMoney());
+```
+The model runner enters the alternative flow, since both the flow position matches, and the first step specifies RequestToWithdrawMoney as a class:
+``` java
+.flow("Withdraw again").after(repaying)
+  .step(withdrawingAgain).user(RequestToWithdrawMoney.class).systemPublish(moneyWithdrawn)
 ```
