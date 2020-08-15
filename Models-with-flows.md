@@ -45,13 +45,13 @@ IMPORTANT NOTE: if there's neither a flow position, nor a condition in the first
 Let's look at these two example flows:
 ``` java
     .basicFlow()
-        .step(assigningLimit).user(requestToAssignLimit).systemPublish(assignedLimit)
-        .step(withdrawingCard).user(requestWithdrawingCard).systemPublish(withdrawnCard).reactWhile(accountIsOpen)
-        .step(repaying).user(requestRepay).systemPublish(repay).reactWhile(accountIsOpen)
+        .step(assigningLimit).user(RequestToAssignLimit.class).systemPublish(assignedLimit)
+        .step(withdrawing).user(RequestToWithdrawMoney.class).systemPublish(moneyWithdrawn).reactWhile(accountIsOpen)
+        .step(repaying).user(RequestRepay.class).systemPublish(moneyRepayed).reactWhile(accountIsOpen)
 
     .flow("Withdraw again").after(repaying)
-        .step(withdrawingCardAgain).user(requestWithdrawingCard).systemPublish(withdrawnCard)
-        .step(repeating).continuesAt(withdrawingCard)
+        .step(withdrawingAgain).user(RequestToWithdrawMoney.class).systemPublish(moneyWithdrawn)
+        .step(repeating).continuesAt(withdrawing)
 ```
 
 What happens when your code makes the following calls?
