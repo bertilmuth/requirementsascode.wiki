@@ -28,7 +28,7 @@ You should state the 'happy day scenario' in the basic flow: the case where noth
 The first line of an alternative flow should either contain a _flow position_, e.g. `after(repaying)`, or a _condition_, e.g `condition(tooManyWithdrawalsInCycle)`, or both. Such a flow starts when:
 * the runner is at the position defined by the flow position (if present), and
 * the condition is fulfilled (if present), and
-* the message to react to is an instance of the class defined in the first step of the alternative flow (or the first step defines no message).
+* the message to react to is an instance of the class defined in the first step of the alternative flow (or the first step defines no message). Look at the `user(...)` or `on(...)` part.
 
 IMPORTANT NOTE: if there's neither a flow position, nor a condition in the first line, it **does not** mean that the flow can start at any time. It means that the flow can only start right at the beginning, after your code called `modelRunner.run()`, when no step has been run. That's the case with the basic flow in the example. If you want to express that a flow can start at any time, use the flow position `anytime()` instead.
 
