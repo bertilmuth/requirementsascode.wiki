@@ -1,4 +1,4 @@
-A _model_ can contain _use cases_ with _flows_. A use case is a goal of a user, like "buy product". A flow defines the steps needed to reach the goal, or handle errors along the way. A user can be a human user, like a retail customer, or a system/service. 
+A _model_ can contain _use cases_ with _flows_. A use case is a goal of a user, like 'buy product'. A flow defines the steps needed to reach the goal, or handle errors along the way. A user can be a human user, like a retail customer, or a system/service. 
 
 Here's part of an example model created with requirements as code:
 
@@ -18,7 +18,7 @@ Model model = Model.builder()
         .step(withdrawingCardTooOften).user(requestsWithdrawingCard).system(throwsTooManyWithdrawalsException)
 .build();
 ```
-As you can see, the use case useCreditCard contains three flows, one basic flow and two alternative flows.
+As you can see, the use case `useCreditCard `contains three flows, one _basic flow_ and two alternative flows.
 # Flows
 A flow is a sequence of interactions between the user and the system. With each interaction, the system advances towards the use case goal. Or it deals with errors along the way. 
 
