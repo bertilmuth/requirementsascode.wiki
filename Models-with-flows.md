@@ -6,21 +6,22 @@ Here's part of an example model created with requirements as code:
 Model model = Model.builder()
   .useCase(useCreditCard)
     .basicFlow()
-        .step(assigningLimit).user(requestsToAssignLimit).systemPublish(assignedLimit)
-        .step(withdrawingCard).user(requestsWithdrawingCard).systemPublish(withdrawnCard).reactWhile(accountIsOpen)
-        .step(repaying).user(requestsRepay).systemPublish(repay).reactWhile(accountIsOpen)
+        .step(assigningLimit).user(RequestToAssignLimit.class).systemPublish(assignedLimit)
+        .step(withdrawing).user(RequestToWithdrawMoney.class).systemPublish(moneyWithdrawn).reactWhile(accountIsOpen)
+        .step(repaying).user(RequestRepay.class).systemPublish(moneyRepayed).reactWhile(accountIsOpen)
 
     .flow("Withdraw again").after(repaying)
-        .step(withdrawingCardAgain).user(requestsWithdrawingCard).systemPublish(withdrawnCard)
-        .step(repeating).continuesAt(withdrawingCard)
+        .step(withdrawingAgain).user(RequestToWithdrawMoney.class).systemPublish(moneyWithdrawn)
+        .step(repeating).continuesAt(withdrawing)
 
     .flow("Too many withdrawals").condition(tooManyWithdrawalsInCycle) 
-        .step(withdrawingCardTooOften).user(requestsWithdrawingCard).system(throwsTooManyWithdrawalsException)
+        .step(withdrawingTooOften).user(RequestToWithdrawMoney.class).system(throwsTooManyWithdrawalsException)
 .build();
 ```
 As you can see, the use case `useCreditCard `has three flows, one _basic flow_ and two _alternative flows_.
 # Flows
-A flow is a sequence of steps. The `modelRunner` can only run a step if it has run the step before it in the flow, or if it's the first step of a flow.
+A flow is a sequence of steps. The `modelRunner` can only run a step if it has run the step before it in the flow, or if it's the first step of a flow. There are two ways the `modelRunner` progresses in a flow:
+* 
 
 A use case has exactly one basic flow. Either you specify it, or requirements as code creates an empty one implicitly.
 You should state the 'happy day scenario' in the basic flow: the case where nothing goes wrong, and the user reaches her goal.
