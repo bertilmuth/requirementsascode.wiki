@@ -25,8 +25,6 @@ A flow is a sequence of steps. The `ModelRunner `can only run a step if the step
 A use case has exactly one basic flow. Either you define it, or requirements as code generates an empty one implicitly.
 The basic flow should define the 'happy day scenario': nothing goes wrong, the user reaches her goal.
 
-In the example, it's the normal usage of a credit card: after a credit limit has been assigned, the user can withdraw and repay money.
-
 A flow can optionally have a flow position, e.g. `after(repaying)`, or a condition, e.g `condition(tooManyWithdrawalsInCycle)`.
 
 If a flow has neither of both, like the basic flow in the example, it means: the flow can only start at the beginning, i.e. after your code called modelRunner.run(), or when the runner goes back to the first step of the flow later on.
