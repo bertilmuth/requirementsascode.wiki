@@ -23,3 +23,8 @@ As you can see, the use case `useCreditCard `has three flows, one _basic flow_ a
 A flow is a sequence of steps. The `ModelRunner `can run a step if the step before it has completed, or if it's the first step of the flow.
 
 A use case has exactly one basic flow. Either you define it, or requirements as code generates an empty one implicitly.
+The basic flow should define the 'happy day scenario': nothing goes wrong, the user reaches her goal.
+
+In the example, it's the normal usage of a credit card: after a credit limit has been assigned, the user can withdraw and repay money.
+
+A flow can optionally have a flow position, e.g. `after(repaying)`, or a `condition()`.
