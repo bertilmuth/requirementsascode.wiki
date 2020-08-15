@@ -20,7 +20,7 @@ Model model = Model.builder()
 ```
 As you can see, the use case `useCreditCard `has three flows, one _basic flow_ and two _alternative flows_.
 # Flows
-A flow is a sequence of steps. The `modelRunner` can only run a step if it has run the step before it, or if it's the first step of a flow.
+A flow is a sequence of steps. The `modelRunner` can only run a step if it has run the step before it in the flow, or if it's the first step of a flow.
 
 A use case has exactly one basic flow. Either you define it, or requirements as code generates an empty one implicitly.
 The basic flow should define the 'happy day scenario': nothing goes wrong, the user reaches her goal.
