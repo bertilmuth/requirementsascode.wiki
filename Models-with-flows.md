@@ -24,7 +24,7 @@ A flow is a sequence of steps. A _model runner_ can only run a step if it has ru
 
 1. A step reacts to a message if the message is an instance of the class specified in the step. 
 
-For example, if your code calls `modelRunner().run(model).reactTo(new RequestToAssignLimit(...));` on the above model, the `modelRunner `runs the `assigningLimit` step. After that, the runner is ready to run the `withdrawing `step.
+For example, if your code calls `modelRunner().run(model).reactTo(new RequestToAssignLimit(...));` on the above model, the `modelRunner` runs the `assigningLimit` step. After that, the runner is ready to run the `withdrawing `step.
 
 2. If the step doesn't specify a message class, the `modelRunner` runs it automatically. 
 
