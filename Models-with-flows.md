@@ -18,11 +18,14 @@ Model model = Model.builder()
         .step(withdrawingCardTooOften).user(requestsWithdrawingCard).system(throwsTooManyWithdrawalsException)
 .build();
 ```
-As you can see, the use case `useCreditCard `has three flows, one _basic flow_ and two alternative flows.
+As you can see, the use case `useCreditCard `has three flows, one _basic flow_ and two _alternative flows_.
 # Flows
-A flow is a sequence of steps. The `ModelRunner `can only run a step if it has run the step before it, or if it's the first step of the flow.
+A flow is a sequence of steps. The `modelRunner` can only run a step if it has run the step before it, or if it's the first step of the flow.
 
 A use case has exactly one basic flow. Either you define it, or requirements as code generates an empty one implicitly.
 The basic flow should define the 'happy day scenario': nothing goes wrong, the user reaches her goal.
 
-Every other flow should either have a flow position, e.g. `after(repaying)`, or a condition, e.g `condition(tooManyWithdrawalsInCycle)`, or both.
+An alternative flow should either have a flow position, e.g. `after(repaying)`, or a condition, e.g `condition(tooManyWithdrawalsInCycle)`, or both. Such a flow starts when:
+* the runner is at the position defined by the flow position (if present), and
+* the condition is fulfilled (if present), and
+* the message to react to is an instance of the class defined in the first step of the alternative flow, or the first step defines no message.
