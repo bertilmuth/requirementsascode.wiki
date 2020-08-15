@@ -1,4 +1,4 @@
-A _model_ can contain _use cases_ with _flows_. A use case represents a goal of a user, like 'buy product'. A flow defines the steps to reach the goal, or handle errors along the way. A user can be a human user, like an e-commerce customer, or a system or service. 
+A _model_ can contain _use cases_ with _flows_. A use case represents a goal of a user, like 'buy product'. A flow defines the steps to reach the goal, or to handle errors along the way. A user can be a human user, like an e-commerce customer, or a system or service. 
 
 Here's part of an example model created with requirements as code:
 
@@ -20,8 +20,8 @@ Model model = Model.builder()
 ```
 As you can see, the use case `useCreditCard `has three flows, one _basic flow_ and two _alternative flows_.
 # Flows
-A flow is a sequence of steps. The `modelRunner` can only run a step if it has run the step before it in the flow, or if it's the first step of a flow. There are two ways the `modelRunner` progresses in a flow:
-* a step reacts to a message if the message is an instance of the class specified in the step. 
+A flow is a sequence of steps. A `modelRunner` can only run a step if it has run the step before it in the flow, or if it's the first step of a flow. There are two ways the `modelRunner` progresses in a flow:
+* A step reacts to a message if the message is an instance of the class specified in the step. For example, if your code calls `modelRunner().run(model).reactTo(new RequestToAssignLimit(...));` on the above model, the `modelRunner `runs the `assigningLimit` step. After that, the runner is ready to run the `withdrawing `step.
 
 A use case has exactly one basic flow. Either you specify it, or requirements as code creates an empty one implicitly.
 You should state the 'happy day scenario' in the basic flow: the case where nothing goes wrong, and the user reaches her goal.
