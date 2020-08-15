@@ -25,7 +25,7 @@ A flow is a sequence of steps. The `modelRunner` can only run a step if it has r
 A use case has exactly one basic flow. Either you define it, or requirements as code generates an empty one implicitly.
 The basic flow should define the 'happy day scenario': nothing goes wrong, the user reaches her goal.
 
-An alternative flow should either have a flow position, e.g. `after(repaying)`, or a condition, e.g `condition(tooManyWithdrawalsInCycle)`, or both. Such a flow starts when:
+An alternative flow should either define a `flow position`, e.g. `after(repaying)`, or a `condition`, e.g `condition(tooManyWithdrawalsInCycle)`, or both. Such a flow starts when:
 * the runner is at the position defined by the flow position (if present), and
 * the condition is fulfilled (if present), and
 * the message to react to is an instance of the class defined in the first step of the alternative flow, or the first step defines no message.
