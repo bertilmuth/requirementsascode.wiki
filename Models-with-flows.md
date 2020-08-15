@@ -20,9 +20,15 @@ Model model = Model.builder()
 ```
 As you can see, the use case `useCreditCard `has three flows, one _basic flow_ and two _alternative flows_.
 # Flows
-A flow is a sequence of steps. A `modelRunner` can only run a step if it has run the step before it in the flow, or if it's the first step of a flow. There are two ways the `modelRunner` progresses in a flow:
-* A step reacts to a message if the message is an instance of the class specified in the step. For example, if your code calls `modelRunner().run(model).reactTo(new RequestToAssignLimit(...));` on the above model, the `modelRunner `runs the `assigningLimit` step. After that, the runner is ready to run the `withdrawing `step.
-* If the step doesn't specify a message class, the `modelRunner` runs it automatically. For example, the step     `step(repeating).continuesAt(withdrawing)` doesn't specify a message class, so the runner runs it automatically after step `withdrawingAgain`.
+A flow is a sequence of steps. A _model runner_ can only run a step if it has run the step before it in the flow, or if it's the first step of a flow. There are two ways the model runner progresses in a flow:
+
+1. A step reacts to a message if the message is an instance of the class specified in the step. 
+
+For example, if your code calls `modelRunner().run(model).reactTo(new RequestToAssignLimit(...));` on the above model, the `modelRunner `runs the `assigningLimit` step. After that, the runner is ready to run the `withdrawing `step.
+
+2. If the step doesn't specify a message class, the `modelRunner` runs it automatically. 
+
+For example, the step `step(repeating).continuesAt(withdrawing)` doesn't specify a message class, so the runner runs it automatically after step `withdrawingAgain`.
 
 A use case has exactly one basic flow. Either you specify it, or requirements as code creates an empty one implicitly.
 You should state the 'happy day scenario' in the basic flow: the case where nothing goes wrong, and the user reaches her goal.
