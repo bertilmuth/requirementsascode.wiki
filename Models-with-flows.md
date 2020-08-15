@@ -28,3 +28,5 @@ The basic flow should define the 'happy day scenario': nothing goes wrong, the u
 In the example, it's the normal usage of a credit card: after a credit limit has been assigned, the user can withdraw and repay money.
 
 A flow can optionally have a flow position, e.g. `after(repaying)`, or a `condition(tooManyWithdrawalsInCycle)`.
+
+If a flow has neither of both, like the basic flow in the example, it means: the flow can only immediately at the beginning, i.e. after modelRunner.run() has been called, or when the runner continues at the beginning.
