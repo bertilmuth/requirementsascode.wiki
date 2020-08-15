@@ -30,6 +30,8 @@ For example, if your code calls `modelRunner().run(model).reactTo(new RequestToA
 
 For example, the step `step(repeating).continuesAt(withdrawing)` doesn't specify a message class, so the runner runs it automatically after step `withdrawingAgain`.
 
+***
+
 A use case has exactly one basic flow. Either you specify it, or requirements as code creates an empty one implicitly.
 You should state the 'happy day scenario' in the basic flow: the case where nothing goes wrong, and the user reaches her goal.
 
