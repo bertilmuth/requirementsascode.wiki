@@ -29,3 +29,5 @@ An alternative flow should either define a _flow position_, e.g. `after(repaying
 * the runner is at the position defined by the flow position (if present), and
 * the condition is fulfilled (if present), and
 * the message to react to is an instance of the class defined in the first step of the alternative flow, or the first step defines no message.
+
+IMPORTANT NOTE: if both the flow position and the condition are missing, it **does not** mean that the flow can start at any time. It means that the flow starts right at the beginning, after your code called `modelRunner.run()`, when no step has been run. That's the case with the basic flow in the example.
