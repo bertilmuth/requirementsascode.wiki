@@ -29,4 +29,4 @@ In the example, it's the normal usage of a credit card: after a credit limit has
 
 A flow can optionally have a flow position, e.g. `after(repaying)`, or a condition, e.g `condition(tooManyWithdrawalsInCycle)`.
 
-If a flow has neither of both, like the basic flow in the example, it means: the flow can only immediately start at the beginning, i.e. after modelRunner.run() has been called, or when the runner continues at the beginning.
+If a flow has neither of both, like the basic flow in the example, it means: the flow can only immediately start at the beginning, i.e. after your code called modelRunner.run(), or when the runner continues at the beginning.
