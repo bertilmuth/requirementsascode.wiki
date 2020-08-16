@@ -64,7 +64,7 @@ Let's look at these two example flows:
 
 What happens when your code makes the following calls?
 ``` java
-PizzaVolumeCalculator pizzaVolumeCalculator = new PizzaVolumeCalculator()
+PizzaVolumeCalculator pizzaVolumeCalculator = new PizzaVolumeCalculator();
 pizzaVolumeCalculator.reactTo(new EnterRadius(4));
 pizzaVolumeCalculator.reactTo(new EnterHeight(5));
 Optional<Double> pizzaVolume = pizzaVolumeCalculator.reactTo(new CalculateVolume());
