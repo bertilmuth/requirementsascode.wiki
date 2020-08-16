@@ -30,9 +30,9 @@ A flow is a sequence of steps. A step can run if the step before it in the flow 
 
 For example, if your code calls `pizzaVolumeCalculator.reactTo(new EnterRadius(...));` on the calculator actor, it runs the `S1` step. After that, it is ready to run the `S2`step.
 
-2. If the step doesn't specify a message class, it is run automatically. 
+2. If the step doesn't specify a message class, it runs automatically. 
 
-For example, the step `S1a_1` doesn't specify a message class, so it is run automatically after step `S1`, if the radius is negative.
+For example, the step `S1a_1` doesn't specify a message class, so it runs automatically after step `S1`, if the radius is negative.
 
 ***
 
