@@ -20,9 +20,10 @@ Model model = Model.builder()
           
    .build();
 ```
-As you can see, the use case `Calculate Pizza Volume` use case has three flows, one _basic flow_ and two _alternative flows_.
+You can find the source code [here](https://github.com/bertilmuth/requirementsascode/tree/master/requirementsascodeexamples/pizzavolumecalculator).
 
 # Flows
+As you can see, the use case `Calculate Pizza Volume` use case has three flows, one _basic flow_ and two _alternative flows_.
 A flow is a sequence of steps. A step can run if the step before it in the flow has run, or if it's the first step of a flow. There are two ways to  progress in a flow:
 
 1. A step reacts to a message if the message is an instance of the class specified in the step. 
