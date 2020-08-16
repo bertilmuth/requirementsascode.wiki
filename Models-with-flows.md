@@ -44,7 +44,11 @@ The first line of an alternative flow should either contain a _flow position_, e
 * the condition is fulfilled (if present), and
 * the message to react to is an instance of the class defined in the first step of the alternative flow (or the first step defines no message). 
 
+***
+
 IMPORTANT NOTE: if there's neither a flow position, nor a condition in the first line, it **does not** mean that the flow can start at any time. It means that the flow can only start right at the beginning, when no step has been run. That's the case with the basic flow in the example. If you want to express that a flow can start at any time, use the flow position `anytime()` instead.
+
+***
 
 Let's look at these two example flows:
 ``` java
@@ -60,7 +64,6 @@ Let's look at these two example flows:
 
 What happens when your code makes the following calls?
 ``` java
-...
 pizzaVolumeCalculator.reactTo(new EnterRadius(4));
 pizzaVolumeCalculator.reactTo(new EnterHeight(5));
 Optional<Double> pizzaVolume = pizzaVolumeCalculator.reactTo(new CalculateVolume());
