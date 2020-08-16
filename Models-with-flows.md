@@ -62,7 +62,7 @@ Let's look at these two example flows:
       .step("S1a_1").system(throwIllegalRadiusException)
 ```
 
-What happens when your code makes the following calls?
+What happens when your code makes the following calls, after creating the pizzaVolumeCalculator?
 ``` java
 pizzaVolumeCalculator.reactTo(new EnterRadius(4));
 pizzaVolumeCalculator.reactTo(new EnterHeight(5));
@@ -71,11 +71,11 @@ Optional<Double> pizzaVolume = pizzaVolumeCalculator.reactTo(new CalculateVolume
 
 Right, the `pizzaVolumeCalculator` runs the basic flow. Since `S3` uses `systemPublish` instead of `system`,
 it can publish the result back to the caller.
-But what if you call it with a negative radius?
+But what if you calls the pizzaVolumeCalculator with a negative radius, right after creating it?
 ``` java
 pizzaVolumeCalculator.reactTo(new EnterRadius(-1));
 ```
-In that case, the alternative flow `Negative radius` is entered, since the flow position matches. The first step specifies no message class, so the step is run automatically:
+In that case, the alternative flow `Negative radius` is entered after step `S1`, since the flow position matches. The first step of the `Negative radius` flow specifies no message class, so the step runs automatically:
 ``` java
    .flow("Negative radius").after("S1").condition(isNegativeRadius)
       .step("S1a_1").system(throwIllegalRadiusException)
