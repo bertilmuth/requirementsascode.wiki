@@ -72,7 +72,7 @@ Optional<Double> pizzaVolume = pizzaVolumeCalculator.reactTo(new CalculateVolume
 
 Right, the `pizzaVolumeCalculator` runs the basic flow. Since `S3` uses `systemPublish` instead of `system`,
 it can publish the result back to the caller.
-But what if you calls the pizzaVolumeCalculator with a negative radius, right after creating it?
+But what if you call the pizzaVolumeCalculator with a negative radius, right after creating it?
 ``` java
 pizzaVolumeCalculator.reactTo(new EnterRadius(-1));
 ```
