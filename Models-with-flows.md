@@ -28,7 +28,7 @@ A flow is a sequence of steps. A step can run if the step before it in the flow 
 
 1. A step reacts to a message if the message is an instance of the class specified in the step. 
 
-For example, if your code calls `pizzaVolumeCalculator.reactTo(new RequestToAssignLimit(...));` on the calculator actor, it runs the `assigningLimit` step. After that, it is ready to run the `withdrawing `step.
+For example, if your code calls `pizzaVolumeCalculator.reactTo(new EnterRadius(...));` on the calculator actor, it runs the `S1` step. After that, it is ready to run the `S2`step.
 
 2. If the step doesn't specify a message class, it is run automatically. 
 
