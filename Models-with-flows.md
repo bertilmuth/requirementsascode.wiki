@@ -72,7 +72,7 @@ Optional<Double> pizzaVolume = pizzaVolumeCalculator.reactTo(new CalculateVolume
 
 Right, the `pizzaVolumeCalculator` runs the basic flow. Since `S3` uses `systemPublish` instead of `system`,
 it can publish the result back to the caller.
-But what if you call the pizzaVolumeCalculator with a negative radius?
+But what if you call the `pizzaVolumeCalculator` with a negative radius?
 ``` java
 PizzaVolumeCalculator pizzaVolumeCalculator = new PizzaVolumeCalculator();
 pizzaVolumeCalculator.reactTo(new EnterRadius(-1));
@@ -82,3 +82,13 @@ In that case, the alternative flow `Negative radius` is entered after step `S1`,
    .flow("Negative radius").after("S1").condition(isNegativeRadius)
       .step("S1a_1").system(throwIllegalRadiusException)
 ```
+
+But what if your code calls `reactTo()` in the wrong order?
+``` java
+PizzaVolumeCalculator pizzaVolumeCalculator = new PizzaVolumeCalculator();
+pizzaVolumeCalculator.reactTo(new EnterHeight(5)); // this should come second, not first
+pizzaVolumeCalculator.reactTo(new EnterRadius(4));
+```
+In that case, the messages are consumed silently, and the actor does nothing.
+If you want to customize the behavior for messages that can't be handled at a certain time,
+call `actor.getModelRunner().handleUnhandledWith(...)` in the constructor of your actor.
