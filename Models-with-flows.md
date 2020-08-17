@@ -20,6 +20,7 @@ Model model = Model.builder()
           
    .build();
 ```
+The user enters the radius first, then the height. Then the system calculates the volume. If the user entered a negative radius or height, the system throws an exception.
 You can find the source code [here](https://github.com/bertilmuth/requirementsascode/tree/master/requirementsascodeexamples/pizzavolumecalculator). The actor owning the model is [here](https://github.com/bertilmuth/requirementsascode/blob/master/requirementsascodeexamples/pizzavolumecalculator/src/main/java/pizzavolumecalculator/actor/PizzaVolumeCalculator.java), a unit test is [here](https://github.com/bertilmuth/requirementsascode/blob/master/requirementsascodeexamples/pizzavolumecalculator/src/test/java/pizzavolumecalculator/actor/PizzaVolumeCalculatorTest.java) and a console application to try it out is [here](https://github.com/bertilmuth/requirementsascode/blob/master/requirementsascodeexamples/pizzavolumecalculator/src/main/java/pizzavolumecalculator/console/PizzaVolumeCalculatorConsole.java).
 
 # Flows
