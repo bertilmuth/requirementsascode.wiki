@@ -92,3 +92,7 @@ pizzaVolumeCalculator.reactTo(new EnterRadius(4));
 In that case, the messages are consumed silently, and the actor does nothing.
 If you want to customize the behavior for messages that can't be handled at a certain time,
 call `actor.getModelRunner().handleUnhandledWith(...)` in the constructor of your actor.
+***
+IMPORTANT NOTE: Any flow can have an alternative flow, so there may be an alternative flows to alternative flows.
+But at any given time, at most one flow runs. If there are several flows whose first line specify the same message class, or that specify no message class, you must take extra care. In that case, the flow positions or conditions of these flows must be mutually exclusive. If more than one step can run, an exception is thrown.
+***
