@@ -103,3 +103,6 @@ A flow can specify one of the following flow positions in a flow's header:
 
 **after(x)**: Starts the flow after step **x** has been run. Note: You should also use **after** to handle exceptions that occurred step **x**.
 
+**insteadOf(x)**: Starts the flow as an alternative to step **x**.
+
+**anytime(x)**: Starts the flow after any step that has been run, or at the beginning.
