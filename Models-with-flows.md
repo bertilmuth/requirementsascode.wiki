@@ -112,9 +112,11 @@ public interface Condition {
 Since it is a single method interface, you can use a method reference to provide an instance of it on the fly.
 For example:
 ``` java
+private Condition isNegativeRadius;
+...
 public PizzaVolumeCalculator() {
   this.isNegativeRadius = this::isNegativeRadius;
-  // ...
+  ...
 }
 
 private boolean isNegativeRadius() {
