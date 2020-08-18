@@ -37,17 +37,17 @@ For example, the step `S1a_1` doesn't specify a message class, so it runs automa
 
 ***
 
-A use case has exactly one basic flow. Either you specify it, or requirements as code creates an empty one implicitly.
+A use case has exactly one basic flow. Either you specify it at the beginning of the model. Or requirements as code creates an empty one implicitly.
 You should state the 'happy day scenario' in the basic flow: the case where nothing goes wrong, and the user reaches her goal.
 
-The first line of an alternative flow should either contain a _flow position_, e.g. `after("S1")`, or a _condition_, e.g `condition(isNegativeRadius)`, or both. Such a flow starts when:
+The header of an alternative flow should either contain a _flow position_, e.g. `after("S1")`, or a _condition_, e.g `condition(isNegativeRadius)`, or both. Such a flow starts when:
 * the model has been run up to the flow position (if present), and
 * the condition is fulfilled (if present), and
 * the message to react to is an instance of the class defined in the first step of the alternative flow (or the first step defines no message). 
 
 ***
 
-IMPORTANT NOTE: if there's neither a flow position, nor a condition in the first line, it **does not** mean that the flow can start at any time. It means that the flow can only start right at the beginning, when no step has been run. That's the case with the basic flow in the example. If you want to express that a flow can start at any time, use the flow position `anytime()` instead.
+IMPORTANT NOTE: if there's neither a flow position, nor a condition in the header, it **does not** mean that the flow can start at any time. It means that the flow can only start right at the beginning, when no step has been run. That's the case with the basic flow in the example. If you want to express that a flow can start at any time, use the flow position `anytime()` instead.
 
 ***
 
@@ -97,3 +97,9 @@ call `actor.getModelRunner().handleUnhandledWith(...)` in the constructor of you
 IMPORTANT NOTE: Any flow can have an alternative flow, so there may be alternative flows to alternative flows.
 But at any given time, at most one flow runs. If there are several flows whose first step specifies the same message class, or that specify no message class, you must take extra care. In that case, the flow positions or conditions of these flows must be mutually exclusive. If more than one flow can run, an exception is thrown.
 ***
+
+# Flow positions
+A flow can specify one of the following flow positions in a flow's header:
+
+**after(x)**: Starts the flow after step **x** has been run. Note: You should also use **after** to handle exceptions that occurred step **x**.
+
