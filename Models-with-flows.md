@@ -92,11 +92,33 @@ IMPORTANT NOTE: Any flow can have an alternative flow, so there may be alternati
 But at any given time, at most one flow runs. If there are several flows whose first step specifies the same message class, or that specify no message class, you must take extra care. In that case, the flow positions or conditions of these flows must be mutually exclusive. If more than one flow can run, an exception is thrown.
 ***
 
-# Flow positions
-A flow can specify one of the following flow positions in a flow's header:
+# Flow positions & conditions
+A flow can specify one of the following flow positions in its header:
 
 **after(x)**: Starts the flow after step **x** has been run. Note: You should also use **after** to handle exceptions that occurred in step **x**.
 
 **insteadOf(x)**: Starts the flow as an alternative to step **x**.
 
 **anytime(x)**: Starts the flow after any step that has been run, or at the beginning.
+
+To specify a condition in a flow's header, you need to implement the `Condition` interface provided by requirements as code:
+
+``` java
+public interface Condition {
+	boolean evaluate();
+}
+```
+
+Since it is a single method interface, you can use a method reference to provide an instance of it on the fly.
+For example:
+``` java
+public PizzaVolumeCalculator() {
+  this.isNegativeRadius = this::isNegativeRadius;
+  // ...
+}
+
+private boolean isNegativeRadius() {
+  return r < 0;
+}
+```
+See the [example actor class](https://github.com/bertilmuth/requirementsascode/blob/master/requirementsascodeexamples/pizzavolumecalculator/src/main/java/pizzavolumecalculator/actor/PizzaVolumeCalculator.java) for details.
