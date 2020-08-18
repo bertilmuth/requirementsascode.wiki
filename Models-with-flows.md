@@ -27,15 +27,9 @@ You can find the source code [here](https://github.com/bertilmuth/requirementsas
 As you can see, the `Calculate Pizza Volume` use case has three flows, one _basic flow_ and two _alternative flows_.
 A flow is a sequence of steps. A step can run if the step before it in the flow has run, or if it's the first step of a flow. There are two ways to  progress in a flow:
 
-1. A step reacts to a message if the message is an instance of the class specified in the step. 
+1. A step reacts to a message if the message is an instance of the class specified in the step. For example, if your code calls `pizzaVolumeCalculator.reactTo(new EnterRadius(...));`, it runs the `S1` step. After that, it is ready to run the `S2`step.
 
-For example, if your code calls `pizzaVolumeCalculator.reactTo(new EnterRadius(...));`, it runs the `S1` step. After that, it is ready to run the `S2`step.
-
-2. If the step doesn't specify a message class, it runs automatically. 
-
-For example, the step `S1a_1` doesn't specify a message class, so it runs automatically after step `S1`, if the radius is negative.
-
-***
+2. If the step doesn't specify a message class, it runs automatically. For example, the step `S1a_1` doesn't specify a message class, so it runs automatically after step `S1`, if the radius is negative.
 
 A use case has exactly one basic flow. Either you specify it at the beginning of the model. Or requirements as code creates an empty one implicitly.
 You should state the 'happy day scenario' in the basic flow: the case where nothing goes wrong, and the user reaches her goal.
