@@ -95,7 +95,7 @@ But at any given time, at most one flow runs. If there are several flows whose f
 # Flow positions
 A flow can specify one of the following flow positions in a flow's header:
 
-**after(x)**: Starts the flow after step **x** has been run. Note: You should also use **after** to handle exceptions that occurred step **x**.
+**after(x)**: Starts the flow after step **x** has been run. Note: You should also use **after** to handle exceptions that occurred in step **x**.
 
 **insteadOf(x)**: Starts the flow as an alternative to step **x**.
 
