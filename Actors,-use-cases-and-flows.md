@@ -1,4 +1,5 @@
-An actor is a stateful entity that has a behavior.
+An actor is a stateful entity that has a behavior that changes over time.
+Depending on what it has done before, an actor accepts or rejects certain messages.
 
 Say the user wants to calculate the volume of a pizza.
 
