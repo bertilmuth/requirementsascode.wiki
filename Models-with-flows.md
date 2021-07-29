@@ -1,27 +1,46 @@
-A _model_ can contain _use cases_ with _flows_. A use case represents a goal of a user, like 'buy product'. A flow defines the steps to reach the goal, or to handle errors along the way. A user can be a human user, like an e-commerce customer, or a system or service. 
+An actor is a stateful entity that has a behavior.
 
 Say the user wants to calculate the volume of a pizza.
-Here's an example model created with requirements as code:
+
+Here's [an actor](https://github.com/bertilmuth/requirementsascode/blob/master/requirementsascodeexamples/pizzavolumecalculator/src/main/java/pizzavolumecalculator/actor/PizzaVolumeCalculator.java) with that behavior:
 
 ``` java
-Model model = Model.builder()
-  .useCase("Calculate Pizza Volume")
-    .basicFlow()
+public class PizzaVolumeCalculator extends AbstractActor {
+  ...
+ @Override
+ protected Model behavior() {
+   Model model = Model.builder()
+    .useCase("Calculate Pizza Volume")
+     .basicFlow()
       .step("S1").user(EnterRadius.class).system(saveRadius)
       .step("S2").user(EnterHeight.class).system(saveHeight)
       .step("S3").user(CalculateVolume.class).systemPublish(calculateVolume)
       .step("S4").continuesAt("S1")
 
-   .flow("Negative radius").after("S1").condition(isNegativeRadius)
+     .flow("Negative radius").after("S1").condition(isNegativeRadius)
       .step("S1a_1").system(throwIllegalRadiusException)
 
-   .flow("Negative height").after("S2").condition(isNegativeHeight)
+    .flow("Negative height").after("S2").condition(isNegativeHeight)
       .step("S2a_1").system(throwIllegalHeightException)
           
-   .build();
+    .build();
+   return model;
+ }
+...
+}
 ```
-The user enters the radius first, then the height. Then the system calculates the volume. If the user entered a negative radius or height, the system throws an exception.
-You can find the source code [here](https://github.com/bertilmuth/requirementsascode/tree/master/requirementsascodeexamples/pizzavolumecalculator). The actor owning the model is [here](https://github.com/bertilmuth/requirementsascode/blob/master/requirementsascodeexamples/pizzavolumecalculator/src/main/java/pizzavolumecalculator/actor/PizzaVolumeCalculator.java), a unit test is [here](https://github.com/bertilmuth/requirementsascode/blob/master/requirementsascodeexamples/pizzavolumecalculator/src/test/java/pizzavolumecalculator/actor/PizzaVolumeCalculatorTest.java) and a console application to try it out is [here](https://github.com/bertilmuth/requirementsascode/blob/master/requirementsascodeexamples/pizzavolumecalculator/src/main/java/pizzavolumecalculator/console/PizzaVolumeCalculatorConsole.java).
+You can find the corresponding unit test [here](https://github.com/bertilmuth/requirementsascode/blob/master/requirementsascodeexamples/pizzavolumecalculator/src/test/java/pizzavolumecalculator/actor/PizzaVolumeCalculatorTest.java).
+
+A console application to try it out is [here](https://github.com/bertilmuth/requirementsascode/blob/master/requirementsascodeexamples/pizzavolumecalculator/src/main/java/pizzavolumecalculator/console/PizzaVolumeCalculatorConsole.java).
+
+# Models, uses cases and flows
+A _model_ contains _use cases_ with flows. 
+
+A _use case_ represents a goal of a user, like 'buy product'. 
+
+A _flow_ defines the steps to reach the goal, or to handle errors along the way. 
+
+A _user_ can be a human user, like an e-commerce customer, or a system or service. 
 
 # Flows
 As you can see, the `Calculate Pizza Volume` use case has three flows, one _basic flow_ and two _alternative flows_.
