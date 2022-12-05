@@ -119,7 +119,7 @@ A flow can specify one of the following flow positions in its header:
 
 **insteadOf(x)**: Starts the flow as an alternative to step **x**.
 
-**anytime(x)**: Starts the flow after any step that has been run, or at the beginning.
+**anytime()**: Starts the flow after any step that has been run, or at the beginning.
 
 To specify a condition in a flow's header, you need to implement the `Condition` interface provided by requirements as code:
 
